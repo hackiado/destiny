@@ -1,0 +1,10 @@
+[general]
+name = "Destiny Tower"
+http_port = 8080
+ws_port = 9000
+shared_secret = "change_me"
+allowed_macs = ["AA:BB:CC:DD:EE:FF"]
+
+[database]
+url = "postgres://destiny:destiny@localhost/destiny"
+pool_max = 10
