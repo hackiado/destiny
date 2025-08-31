@@ -7,8 +7,8 @@ diesel::table! {
         #[max_length = 50]
         kind -> Varchar,
         spec -> Jsonb,
-        timeout_s -> Nullable<Int4>,
-        created_at -> Nullable<Timestamptz>,
+        timeout_s -> Int4,
+        created_at -> Timestamptz,
     }
 }
 
@@ -23,7 +23,7 @@ diesel::table! {
         entity_id -> Int8,
         before -> Nullable<Jsonb>,
         after -> Nullable<Jsonb>,
-        at -> Nullable<Timestamptz>,
+        at -> Timestamptz,
     }
 }
 
@@ -36,9 +36,9 @@ diesel::table! {
         name -> Varchar,
         #[max_length = 128]
         icon -> Nullable<Varchar>,
-        enabled -> Nullable<Bool>,
-        created_at -> Nullable<Timestamptz>,
-        updated_at -> Nullable<Timestamptz>,
+        enabled -> Bool,
+        created_at -> Timestamptz,
+        updated_at -> Timestamptz,
     }
 }
 
@@ -49,9 +49,9 @@ diesel::table! {
         #[max_length = 255]
         name -> Varchar,
         slots -> Int4,
-        active_slot -> Nullable<Int4>,
-        created_at -> Nullable<Timestamptz>,
-        updated_at -> Nullable<Timestamptz>,
+        active_slot -> Int4,
+        created_at -> Timestamptz,
+        updated_at -> Timestamptz,
     }
 }
 
@@ -66,7 +66,7 @@ diesel::table! {
         name -> Nullable<Varchar>,
         last_seen -> Nullable<Timestamptz>,
         public_key -> Nullable<Text>,
-        created_at -> Nullable<Timestamptz>,
+        created_at -> Timestamptz,
     }
 }
 
@@ -78,16 +78,16 @@ diesel::table! {
         #[max_length = 50]
         type_ -> Varchar,
         payload -> Jsonb,
-        created_at -> Nullable<Timestamptz>,
+        created_at -> Timestamptz,
     }
 }
 
 diesel::table! {
     runs (id) {
         id -> Int8,
-        capsule_id -> Int8,
+        capsule_id -> Nullable<Int8>,
         device_id -> Nullable<Int8>,
-        started_at -> Nullable<Timestamptz>,
+        started_at -> Timestamptz,
         ended_at -> Nullable<Timestamptz>,
         #[max_length = 20]
         status -> Nullable<Varchar>,
@@ -102,9 +102,9 @@ diesel::table! {
         #[max_length = 255]
         email -> Varchar,
         #[max_length = 50]
-        role -> Nullable<Varchar>,
+        role -> Varchar,
         password_hash -> Text,
-        created_at -> Nullable<Timestamptz>,
+        created_at -> Timestamptz,
     }
 }
 
@@ -114,9 +114,9 @@ diesel::table! {
         #[max_length = 255]
         name -> Varchar,
         owner_user_id -> Nullable<Int8>,
-        theme -> Nullable<Jsonb>,
-        created_at -> Nullable<Timestamptz>,
-        updated_at -> Nullable<Timestamptz>,
+        theme -> Jsonb,
+        created_at -> Timestamptz,
+        updated_at -> Timestamptz,
     }
 }
 
